@@ -2,7 +2,6 @@
 # PYTHON PROGRAMMING
 # GREGORIAN AND ETHIOPIAN CALENDAR CONVERSION
 
-
 # 1. GREGORIAN LEAP YEAR
 
 def gregorian_leap_year(year):
@@ -252,59 +251,26 @@ def jdn_to_gregorian(jdn):
 
 # 11. MAIN PROGRAM
 
-print("GREGORIAN AND ETHIOPIAN CALENDAR CONVERSION")
+print("1. Ethiopian to Gregorian")
 
-print("1. Gregorian to Ethiopian")
-
-print("2. Ethiopian to Gregorian")
+print("2. Gregorian to Ethiopian")
 
 choice = int(input("Enter your choice: "))
 
 
-# 12. GREGORIAN TO ETHIOPIAN CONVERSION
+# 12. ETHIOPIAN TO GREGORIAN CONVERSION
 
 if choice == 1:
 
-    print("Enter Gregorian Date")
+    print("\nEthiopian to Gregorian")
 
-    year = int(input("Enter year: "))
+    date = input("Enter date (DD/MM/YYYY): ")
 
-    month = int(input("Enter month: "))
+    day, month, year = date.split("/")
 
-    day = int(input("Enter day: "))
-
-    if valid_gregorian_date(year, month, day):
-
-        if gregorian_leap_year(year):
-            print("Gregorian Leap Year")
-
-        else:
-            print("Gregorian Normal Year")
-
-        jdn = gregorian_to_jdn(year, month, day)
-
-        e_year, e_month, e_day = jdn_to_ethiopian(jdn)
-
-        print("Ethiopian Date:")
-
-        print(e_day, ethiopian_month_name(e_month), e_year)
-
-    else:
-
-        print("Invalid Gregorian Date")
-
-
-# 13. ETHIOPIAN TO GREGORIAN CONVERSION
-
-elif choice == 2:
-
-    print("Enter Ethiopian Date")
-
-    year = int(input("Enter year: "))
-
-    month = int(input("Enter month: "))
-
-    day = int(input("Enter day: "))
+    day = int(day)
+    month = int(month)
+    year = int(year)
 
     if valid_ethiopian_date(year, month, day):
 
@@ -318,13 +284,48 @@ elif choice == 2:
 
         g_year, g_month, g_day = jdn_to_gregorian(jdn)
 
-        print("Gregorian Date:")
+        print("\nGregorian date:")
 
-        print(g_day, g_month, g_year)
+        print(g_day, "/", g_month, "/", g_year)
 
     else:
 
         print("Invalid Ethiopian Date")
+
+
+# 13. GREGORIAN TO ETHIOPIAN CONVERSION
+
+elif choice == 2:
+
+    print("\nGregorian to Ethiopian")
+
+    date = input("Enter date (DD/MM/YYYY): ")
+
+    day, month, year = date.split("/")
+
+    day = int(day)
+    month = int(month)
+    year = int(year)
+
+    if valid_gregorian_date(year, month, day):
+
+        if gregorian_leap_year(year):
+            print("Gregorian Leap Year")
+
+        else:
+            print("Gregorian Normal Year")
+
+        jdn = gregorian_to_jdn(year, month, day)
+
+        e_year, e_month, e_day = jdn_to_ethiopian(jdn)
+
+        print("\nEthiopian date:")
+
+        print(e_day, "/", e_month, "/", e_year)
+
+    else:
+
+        print("Invalid Gregorian Date")
 
 
 # 14. INVALID CHOICE

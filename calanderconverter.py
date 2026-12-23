@@ -2,6 +2,7 @@
 # PYTHON PROGRAMMING
 # GREGORIAN AND ETHIOPIAN CALENDAR CONVERSION
 
+
 # 1. GREGORIAN LEAP YEAR
 
 def gregorian_leap_year(year):
@@ -211,6 +212,9 @@ def ethiopian_month_name(month):
     elif month == 13:
         return "Pagume"
 
+    else:
+        return "Invalid Month"
+
 
 # 9. ETHIOPIAN DATE TO JULIAN DAY NUMBER
 
@@ -249,87 +253,109 @@ def jdn_to_gregorian(jdn):
     return year, month, day
 
 
-# 11. MAIN PROGRAM
+# 11. ETHIOPIAN YEAR DISPLAY
+
+def display_ethiopian_year(year):
+
+    if year >= 1:
+        return str(year)
+
+    else:
+        return str(abs(year)) + "(B.C)"
+
+
+# 12. MAIN PROGRAM
+
+print("===================================")
+print("GREGORIAN AND ETHIOPIAN CALENDAR")
+print("===================================")
 
 print("1. Ethiopian to Gregorian")
 
 print("2. Gregorian to Ethiopian")
 
-choice = int(input("Enter your choice: "))
+try:
+
+    choice = int(input("Enter your choice: "))
 
 
-# 12. ETHIOPIAN TO GREGORIAN CONVERSION
+    # 13. ETHIOPIAN TO GREGORIAN CONVERSION
 
-if choice == 1:
+    if choice == 1:
 
-    print("\nEthiopian to Gregorian")
+        print("\nEthiopian to Gregorian")
 
-    date = input("Enter date (DD/MM/YYYY): ")
+        date = input("Enter date (DD/MM/YYYY): ")
 
-    day, month, year = date.split("/")
+        day, month, year = date.split("/")
 
-    day = int(day)
-    month = int(month)
-    year = int(year)
+        day = int(day)
+        month = int(month)
+        year = int(year)
 
-    if valid_ethiopian_date(year, month, day):
+        if valid_ethiopian_date(year, month, day):
 
-        if ethiopian_leap_year(year):
-            print("Ethiopian Leap Year")
+            if ethiopian_leap_year(year):
+                print("Ethiopian Leap Year")
+
+            else:
+                print("Ethiopian Normal Year")
+
+            jdn = ethiopian_to_jdn(year, month, day)
+
+            g_year, g_month, g_day = jdn_to_gregorian(jdn)
+
+            print("\nGregorian date:")
+
+            print(g_day, "/", g_month, "/", g_year)
 
         else:
-            print("Ethiopian Normal Year")
 
-        jdn = ethiopian_to_jdn(year, month, day)
+            print("Invalid Ethiopian Date")
 
-        g_year, g_month, g_day = jdn_to_gregorian(jdn)
 
-        print("\nGregorian date:")
+    # 14. GREGORIAN TO ETHIOPIAN CONVERSION
 
-        print(g_day, "/", g_month, "/", g_year)
+    elif choice == 2:
+
+        print("\nGregorian to Ethiopian")
+
+        date = input("Enter date (DD/MM/YYYY): ")
+
+        day, month, year = date.split("/")
+
+        day = int(day)
+        month = int(month)
+        year = int(year)
+
+        if valid_gregorian_date(year, month, day):
+
+            if gregorian_leap_year(year):
+                print("Gregorian Leap Year")
+
+            else:
+                print("Gregorian Normal Year")
+
+            jdn = gregorian_to_jdn(year, month, day)
+
+            e_year, e_month, e_day = jdn_to_ethiopian(jdn)
+
+            print("\nEthiopian date:")
+
+            print(f"{e_day:02d}/{e_month:02d}/{display_ethiopian_year(e_year)}")
+
+        else:
+
+            print("Invalid Gregorian Date")
+
+
+    # 15. INVALID CHOICE
 
     else:
 
-        print("Invalid Ethiopian Date")
+        print("Invalid Choice")
 
 
-# 13. GREGORIAN TO ETHIOPIAN CONVERSION
+except ValueError:
 
-elif choice == 2:
-
-    print("\nGregorian to Ethiopian")
-
-    date = input("Enter date (DD/MM/YYYY): ")
-
-    day, month, year = date.split("/")
-
-    day = int(day)
-    month = int(month)
-    year = int(year)
-
-    if valid_gregorian_date(year, month, day):
-
-        if gregorian_leap_year(year):
-            print("Gregorian Leap Year")
-
-        else:
-            print("Gregorian Normal Year")
-
-        jdn = gregorian_to_jdn(year, month, day)
-
-        e_year, e_month, e_day = jdn_to_ethiopian(jdn)
-
-        print("\nEthiopian date:")
-
-        print(e_day, "/", e_month, "/", e_year)
-
-    else:
-
-        print("Invalid Gregorian Date")
-
-
-# 14. INVALID CHOICE
-
-else:
-
-    print("Invalid Choice")
+    print("Invalid Input. Please enter numbers in the correct format.")
